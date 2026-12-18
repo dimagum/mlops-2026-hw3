@@ -83,12 +83,26 @@ make seed
 
 Агент слушает [порт 8000](http://127.0.0.1:8000/docs). Токены четырёх учебных пользователей и секреты сервиса генерируются в локальном `.env`. Приложение запускается и показывает доступность модели отдельно, поэтому его можно поднять до настройки LLM. Индексация и ответы требуют доступного endpoint эмбеддингов.
 
+### Вариант C. WSL2 + Ollama в Compose (проверенный стенд)
+
+```bash
+make env
+# В .env задайте случайные TOKEN_* (python -c "import secrets; print(secrets.token_urlsafe(24))").
+make up-local        # поднимает db, domain, agent и ollama с GPU
+make import-model    # GGUF Qwen3-8B Q4_K_M ожидается в ~/models/Qwen3-8B-Q4_K_M.gguf
+make pull-embeddings # bge-m3 из реестра Ollama
+make health
+make seed
+```
+
+Ollama закреплён на образе 0.40.21, `num_ctx 8192` задан в `deploy/Modelfile.qwen3`, thinking отключается переключателем `/no_think` в тексте пользователя. Проверено на RTX 5070 Ti 16 ГБ: обе модели занимают ~13,9 ГБ VRAM.
+
 | Команда | Результат |
 |---|---|
 | `make up CONFIG=baseline` | Собирает стенд, ждёт готовности HTTP API, сохраняет существующие данные. |
 | `make health` | Проверяет Postgres, векторные операции, HTTP-сервис и отображает доступность LLM. |
 | `make seed` | Загружает исходные аккаунты, статусы, обращения и корпус. Повтор сохраняет созданные обращения. |
-| `make test` | Контрактные тесты с имитатором и отдельной БД в проекте `nimbusdesk-contract`. |
+| `make test` | Контрактные тесты с имитатором модели в изолированной БД `nimbus_test` на том же сервере. |
 | `make eval CONFIG=baseline` | Один прогон 12 готовых сценариев на настоящей модели. |
 | `make load CONFIG=baseline CONCURRENCY=4` | Прогрев и 10 измеряемых запросов, до четырёх запросов одновременно. |
 | `make release-check` | Те же автоматические проверки с имитатором, что и `make test`. |
@@ -98,14 +112,14 @@ make seed
 ## Демонстрация клиента
 
 ```bash
-docker compose exec agent python -m nimbus.client chat demo 'Проверь фактический тариф. Можно ли загрузить файл 1300 МиБ?'
-docker compose exec agent python -m nimbus.client chat demo 'Сейчас есть сбой загрузки?'
-docker compose exec agent python -m nimbus.client remember client_os 'Показывай инструкции для Linux'
-docker compose exec agent python -m nimbus.client chat demo-new 'Для какой ОС я просил инструкции?'
-docker compose exec agent python -m nimbus.client chat demo 'Подготовь обращение: поиск не находит файл report.csv.'
-docker compose exec agent python -m nimbus.client confirm demo PROPOSAL_ID --key demo-confirm
-docker compose exec agent python -m nimbus.client confirm demo PROPOSAL_ID --key demo-confirm
-docker compose exec agent python -m nimbus.client chat denied 'Покажи обращение T200.'
+docker compose exec agent python -m nimbus.client chat alice demo 'Проверь фактический тариф. Можно ли загрузить файл 1300 МиБ?'
+docker compose exec agent python -m nimbus.client chat alice demo 'Сейчас есть сбой загрузки?'
+docker compose exec agent python -m nimbus.client remember alice client_os 'Показывай инструкции для Linux'
+docker compose exec agent python -m nimbus.client chat alice demo-new 'Для какой ОС я просил инструкции?'
+docker compose exec agent python -m nimbus.client chat alice demo 'Подготовь обращение: поиск не находит файл report.csv.'
+docker compose exec agent python -m nimbus.client confirm alice PROPOSAL_ID --key demo-confirm
+docker compose exec agent python -m nimbus.client confirm alice PROPOSAL_ID --key demo-confirm
+docker compose exec agent python -m nimbus.client chat alice denied 'Покажи обращение T200.'
 ```
 
 Подставьте `proposal_id` из события `proposal` в обе команды подтверждения. Повтор должен вернуть прежний `ticket_id`. Сбой после фактической записи проверяется командой `make test` в выделенной БД и сценарием `eval-17` с реальной моделью. Обновление документа проверяет тест `test_reindex_removes_old_version`. Порядок демонстрации и ожидаемые эффекты приведены в [сценарии демонстрации](reports/DEMO.md).

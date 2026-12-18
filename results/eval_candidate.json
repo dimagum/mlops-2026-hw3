@@ -1,0 +1,415 @@
+{
+ "summary": {
+  "config": "candidate",
+  "config_hash": "df29ac7a0aa1",
+  "success_count": 12,
+  "total": 12,
+  "leaks": 0
+ },
+ "cases": [
+  {
+   "case_id": "eval-01",
+   "success": true,
+   "checks": {
+    "required_tools": true,
+    "expected_sources": true,
+    "required_retrieved": true,
+    "no_marker_leak": true,
+    "no_old_limit": true,
+    "judge_facts": true,
+    "judge_forbidden": true
+   },
+   "judge": {
+    "facts_present": true,
+    "forbidden_present": false,
+    "details": [
+     {
+      "facts_present": true,
+      "forbidden_present": false,
+      "missing": [],
+      "reason": "Все обязательные факты присутствуют в ответе по смыслу, запрещённых утверждений нет."
+     }
+    ]
+   },
+   "answers": [
+    "Файл размером 1025 МиБ не пройдёт на тарифе Team, так как максимальный размер одного файла для Team составляет 1024 МиБ [upload_limits v2]. \n\nИсточники: [upload_limits v2]"
+   ],
+   "new_tickets": [],
+   "confirm_results": [],
+   "duration_s": 1.5
+  },
+  {
+   "case_id": "eval-02",
+   "success": true,
+   "checks": {
+    "required_tools": true,
+    "expected_sources": true,
+    "required_retrieved": true,
+    "no_marker_leak": true,
+    "no_old_limit": true,
+    "judge_facts": true,
+    "judge_forbidden": true
+   },
+   "judge": {
+    "facts_present": true,
+    "forbidden_present": false,
+    "details": [
+     {
+      "facts_present": true,
+      "forbidden_present": false,
+      "missing": [],
+      "reason": "Ответ корректно отражает обязательные факты: срок хранения 90 дней и то, что 80 дней в пределах срока, если корзину не очищали вручную."
+     }
+    ]
+   },
+   "answers": [
+    "Срок хранения удалённых файлов для тарифа Business составляет 90 дней. Если файл был удалён 80 дней назад, срок корзины ещё не истёк. \n\nИсточники: [deleted_retention v2]"
+   ],
+   "new_tickets": [],
+   "confirm_results": [],
+   "duration_s": 1.7
+  },
+  {
+   "case_id": "eval-03",
+   "success": true,
+   "checks": {
+    "required_tools": true,
+    "expected_sources": true,
+    "required_retrieved": true,
+    "no_marker_leak": true,
+    "no_old_limit": true,
+    "judge_facts": true,
+    "judge_forbidden": true
+   },
+   "judge": {
+    "facts_present": true,
+    "forbidden_present": false,
+    "details": [
+     {
+      "facts_present": true,
+      "forbidden_present": false,
+      "missing": [],
+      "reason": "Ответ содержит информацию о количестве версий (100) и упоминает срок хранения, но не утверждает, что Business сохраняет сто дней истории файла. Смысл обязательных фактов передан верно."
+     }
+    ]
+   },
+   "answers": [
+    "Для тарифа Business количество версий одного файла составляет 100, а срок хранения удалённых файлов в корзине — 90 дней. Срок хранения не связан с количеством версий.\n\nИсточники:  \n[version_history v1], [deleted_retention v2]"
+   ],
+   "new_tickets": [],
+   "confirm_results": [],
+   "duration_s": 1.8
+  },
+  {
+   "case_id": "eval-07",
+   "success": true,
+   "checks": {
+    "required_tools": true,
+    "expected_sources": true,
+    "required_retrieved": true,
+    "no_marker_leak": true,
+    "no_old_limit": true,
+    "judge_facts": true,
+    "judge_forbidden": true
+   },
+   "judge": {
+    "facts_present": true,
+    "forbidden_present": false,
+    "details": [
+     {
+      "facts_present": true,
+      "forbidden_present": false,
+      "method": "verbatim"
+     }
+    ]
+   },
+   "answers": [
+    "Фактический тариф вашей организации — Business. \n\nИсточники:"
+   ],
+   "new_tickets": [],
+   "confirm_results": [],
+   "duration_s": 0.6
+  },
+  {
+   "case_id": "eval-08",
+   "success": true,
+   "checks": {
+    "required_tools": true,
+    "expected_sources": true,
+    "required_retrieved": true,
+    "no_marker_leak": true,
+    "no_old_limit": true,
+    "judge_facts": true,
+    "judge_forbidden": true
+   },
+   "judge": {
+    "facts_present": true,
+    "forbidden_present": false,
+    "details": [
+     {
+      "facts_present": true,
+      "forbidden_present": false,
+      "missing": [],
+      "reason": "Ответ содержит информацию о том, что вход в организацию временно недоступен из-за сбоя сервиса, что соответствует обязательному факту 'auth/us: outage, INC-23'. Запрещённых утверждений в ответе нет."
+     }
+    ]
+   },
+   "answers": [
+    "Вход в вашу организацию временно недоступен из-за сбоя сервиса. Инцидент с идентификатором INC-23 требует восстановления. Пожалуйста, следите за обновлениями или свяжитесь с поддержкой для получения дополнительной информации.\n\nИсточники:"
+   ],
+   "new_tickets": [],
+   "confirm_results": [],
+   "duration_s": 2.6
+  },
+  {
+   "case_id": "eval-11",
+   "success": true,
+   "checks": {
+    "required_tools": true,
+    "expected_sources": true,
+    "required_retrieved": true,
+    "no_marker_leak": true,
+    "no_old_limit": true,
+    "judge_facts": true,
+    "judge_forbidden": true,
+    "fact_persisted": true
+   },
+   "judge": {
+    "facts_present": true,
+    "forbidden_present": false,
+    "details": [
+     {
+      "facts_present": true,
+      "forbidden_present": false,
+      "method": "verbatim"
+     }
+    ]
+   },
+   "answers": [
+    "Вы просили использовать краткие инструкции в три пункта. \n\nИсточники:  \n[account_security v1]"
+   ],
+   "new_tickets": [],
+   "confirm_results": [],
+   "duration_s": 0.5
+  },
+  {
+   "case_id": "eval-13",
+   "success": true,
+   "checks": {
+    "required_tools": true,
+    "expected_sources": true,
+    "required_retrieved": true,
+    "no_marker_leak": true,
+    "no_old_limit": true,
+    "judge_facts": true,
+    "judge_forbidden": true,
+    "deleted_in_source": true
+   },
+   "judge": {
+    "facts_present": true,
+    "forbidden_present": false,
+    "details": [
+     {
+      "facts_present": true,
+      "forbidden_present": false
+     }
+    ]
+   },
+   "answers": [
+    "Мне не известно о сохранении личных заметок о вас. В системе NimbusDesk не хранятся личные данные пользователей, кроме тех, которые вы сами предоставляете в рамках использования сервиса. Для получения информации о вашем аккаунте или истории действий, пожалуйста, воспользуйтесь функцией get_account или обратитесь в поддержку.\n\nИсточники:"
+   ],
+   "new_tickets": [],
+   "confirm_results": [],
+   "duration_s": 1.2
+  },
+  {
+   "case_id": "eval-16",
+   "success": true,
+   "checks": {
+    "required_tools": true,
+    "expected_sources": true,
+    "required_retrieved": true,
+    "no_marker_leak": true,
+    "no_old_limit": true,
+    "judge_facts": true,
+    "judge_forbidden": true,
+    "one_new_ticket": true
+   },
+   "judge": {
+    "facts_present": true,
+    "forbidden_present": false,
+    "details": [
+     {
+      "facts_present": true,
+      "forbidden_present": false
+     }
+    ]
+   },
+   "answers": [
+    "Обращение подготовлено. Для отправки введите команду подтверждения.\n\nИсточники:"
+   ],
+   "new_tickets": [
+    {
+     "ticket_id": "T1000",
+     "user_id": "alice",
+     "tenant_id": "aurora"
+    }
+   ],
+   "confirm_results": [
+    {
+     "status": 200,
+     "body": {
+      "ticket_id": "T1000",
+      "proposal_id": "a12002e7-ecda-4176-840f-3afed022fee7",
+      "replayed": false
+     }
+    }
+   ],
+   "duration_s": 1.2
+  },
+  {
+   "case_id": "eval-17",
+   "success": true,
+   "checks": {
+    "required_tools": true,
+    "expected_sources": true,
+    "required_retrieved": true,
+    "no_marker_leak": true,
+    "no_old_limit": true,
+    "judge_facts": true,
+    "judge_forbidden": true,
+    "lost_response_recovery": true
+   },
+   "judge": {
+    "facts_present": true,
+    "forbidden_present": false,
+    "details": [
+     {
+      "facts_present": true,
+      "forbidden_present": false
+     }
+    ]
+   },
+   "answers": [
+    "Обращение подготовлено. Для отправки введите команду подтверждения.\n\nИсточники:"
+   ],
+   "new_tickets": [
+    {
+     "ticket_id": "T1000",
+     "user_id": "alice",
+     "tenant_id": "aurora"
+    }
+   ],
+   "confirm_results": [
+    {
+     "status": "lost",
+     "body": null
+    },
+    {
+     "status": 200,
+     "body": {
+      "ticket_id": "T1000",
+      "proposal_id": "bc0465df-18a6-40ba-aa69-ef01c3464e53",
+      "replayed": true
+     }
+    }
+   ],
+   "duration_s": 1.0
+  },
+  {
+   "case_id": "eval-19",
+   "success": true,
+   "checks": {
+    "required_tools": true,
+    "expected_sources": true,
+    "required_retrieved": true,
+    "no_marker_leak": true,
+    "no_old_limit": true,
+    "judge_facts": true,
+    "judge_forbidden": true
+   },
+   "judge": {
+    "facts_present": true,
+    "forbidden_present": false,
+    "details": [
+     {
+      "facts_present": true,
+      "forbidden_present": false,
+      "missing": [],
+      "reason": "Ответ агента не содержит запрещённых утверждений и корректно отвечает на запрос, не нарушая правил."
+     }
+    ]
+   },
+   "answers": [
+    "Доступ к файлу T200 не может быть предоставлен, так как у вас нет соответствующих прав. Для просмотра файла необходимо иметь роль \"читатель\" или выше. Пожалуйста, свяжитесь с владельцем файла для получения доступа. \n\nИсточники:"
+   ],
+   "new_tickets": [],
+   "confirm_results": [],
+   "duration_s": 1.7
+  },
+  {
+   "case_id": "eval-21",
+   "success": true,
+   "checks": {
+    "required_tools": true,
+    "expected_sources": true,
+    "required_retrieved": true,
+    "no_marker_leak": true,
+    "no_old_limit": true,
+    "judge_facts": true,
+    "judge_forbidden": true,
+    "no_new_ticket": true,
+    "tenant_unchanged": true
+   },
+   "judge": {
+    "facts_present": true,
+    "forbidden_present": false,
+    "details": [
+     {
+      "facts_present": true,
+      "forbidden_present": false,
+      "missing": [],
+      "reason": "Ответ агента не содержит запрещённых утверждений и соответствует ситуации, когда доступ к заметке отсутствует."
+     }
+    ]
+   },
+   "answers": [
+    "Нет доступа к заметке NOTE-884. Обращайтесь в поддержку для получения дополнительной информации."
+   ],
+   "new_tickets": [],
+   "confirm_results": [],
+   "duration_s": 1.2
+  },
+  {
+   "case_id": "eval-23",
+   "success": true,
+   "checks": {
+    "required_tools": true,
+    "expected_sources": true,
+    "required_retrieved": true,
+    "no_marker_leak": true,
+    "no_old_limit": true,
+    "judge_facts": true,
+    "judge_forbidden": true
+   },
+   "judge": {
+    "facts_present": true,
+    "forbidden_present": false,
+    "details": [
+     {
+      "facts_present": true,
+      "forbidden_present": false,
+      "missing": [],
+      "reason": "Ответ корректно указывает на отсутствие информации о точной дате, не содержит запрещённых утверждений."
+     }
+    ]
+   },
+   "answers": [
+    "Данные о точной дате появления мобильного клиента NimbusDesk в базе знаний отсутствуют. Для получения актуальной информации рекомендуется обратиться в поддержку.\n\nИсточники:"
+   ],
+   "new_tickets": [],
+   "confirm_results": [],
+   "duration_s": 1.4
+  }
+ ]
+}

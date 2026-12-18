@@ -1,0 +1,83 @@
+name: nimbusdesk
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nimbus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nimbus}
+      POSTGRES_DB: ${POSTGRES_DB:-nimbus}
+    volumes:
+      - nimbusdesk_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nimbus} -d ${POSTGRES_DB:-nimbus}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  domain:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    command: uvicorn nimbus.api.domain:app --host 0.0.0.0 --port 8000
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-nimbus}:${POSTGRES_PASSWORD:-nimbus}@db:5432/${POSTGRES_DB:-nimbus}
+    volumes:
+      - ./nimbus:/app/nimbus
+      - ./conf:/app/conf
+      - ./prompts:/app/prompts
+      - ./data:/app/data
+      - ./tests:/app/tests
+      - ./results:/app/results
+    ports:
+      - "8001:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  agent:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    command: uvicorn nimbus.api.agent:app --host 0.0.0.0 --port 8000
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-nimbus}:${POSTGRES_PASSWORD:-nimbus}@db:5432/${POSTGRES_DB:-nimbus}
+      DOMAIN_BASE_URL: http://domain:8000
+    volumes:
+      - ./nimbus:/app/nimbus
+      - ./conf:/app/conf
+      - ./prompts:/app/prompts
+      - ./data:/app/data
+      - ./tests:/app/tests
+      - ./results:/app/results
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      domain:
+        condition: service_started
+
+  ollama:
+    image: ollama/ollama:0.40.21
+    profiles: ["local-llm"]
+    environment:
+      OLLAMA_NUM_PARALLEL: "4"
+      OLLAMA_MAX_LOADED_MODELS: "2"
+    volumes:
+      - ollama_models:/root/.ollama
+    ports:
+      - "11434:11434"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  nimbusdesk_db:
+  ollama_models:

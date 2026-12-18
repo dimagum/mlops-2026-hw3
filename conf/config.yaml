@@ -1,0 +1,21 @@
+model:
+  name: qwen3:8b
+  temperature: 0.2
+  max_output_tokens: 1024
+  request_timeout_s: 120
+
+embeddings:
+  name: bge-m3
+  dimensions: 1024
+
+retrieval:
+  chunk_size: 800
+  chunk_overlap: 100
+  top_k: 6
+  rerank: false
+
+runtime:
+  max_steps: 6
+  max_tool_repeats: 2
+  max_input_chars: 24000
+  same_dialog_policy: reject
